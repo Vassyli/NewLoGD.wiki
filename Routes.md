@@ -16,6 +16,16 @@ In this example, the application is ordered that all ```GET``` requests going to
 ## Dynamic routes
 ```$app->addRoute(A\GET, "/user/{id}", "UserController@getUser");```
 
-Dynamic routes are an important tool to offer the ability to fetch more informations about certain database entries.
+Dynamic routes are an important tool to offer the ability to fetch more informations about certain database entries. They have one or more placeholders that get replaced by the engine with a regular expression matching a defined set of symbols. If a matching path has been found, the controller gets called and the method gets supplied with the informations collected by the regular expression. ```/user/{id}``` matches, for example, ```/user/1``` and ```/user/100``` and any other positive integers, but not ```/user/world```.
+
+It is important to note that static routes have priority over dynamic routes. If a route matches a static route as well as a dynamic one, only the static one gets called. This is a feature which could be used to supply the user with static informations.
+
+Possible placeholders include:
+* ```{id}```, matches only positive integers
+* ```{int}```, matches positive and negative integers
+* ```{word}```, matches a word (only letters)
+* ```{text}```, matches a text (containing letters, numbers and spaces, possibly more?)
+
+Placeholders are subject to change and could be extended in the future if there is need.
 
 ## Adding whole groups of routes
