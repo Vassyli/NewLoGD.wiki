@@ -6,6 +6,13 @@ Routes are heart of NewLoGD and are connecting "API paths" accessible via an URL
 
 Routes are defined in the file "app/http/routes.php". We distinguish between static routes matching only one possible path and dynamic routes which matches a whole set of paths defined by placeholder elements.
 
+The request mode is a constant defined in ```NewLoGD\Application```. ```routes.php``` defines a shortcut for it. You are advised to only use the constants since their internal values could change at any point. The constants are:
+
+* ```A\GET```, for standard GET requests;
+* ```A\POST```, for POST requests;
+* ```A\PUT```, for PUT requests;
+* ```A\DELETE```, for DELETE requests.
+
 ## Static routes
 ```$app->addRoute(A\GET, "/", "MainController@run");```
 
