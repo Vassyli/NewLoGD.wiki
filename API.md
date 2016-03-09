@@ -7,18 +7,18 @@ The API root gives back basic informations that are remaining constant during a 
 The auth API manages the user authentification and gives back information about how the client could perform the authentification. The token received by OAuth2 is also postet to this path.
 
 * GET
-** ./auth
-** ./auth/{word}
+ * ./auth
+ * ./auth/{word}
 * POST
-**./auth
+ *./auth
 
 # ./character - Character Management
 
 * GET
-** ./character 
-** ./character/current
-** ./character/create
-** ./character/{id}
+ * ./character 
+ * ./character/current
+ * ./character/create
+ * ./character/{id}
 * POST
-** ./character/create
-** ./character/current
+ * ./character/create
+ * ./character/current
