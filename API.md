@@ -15,10 +15,30 @@ The auth API manages the user authentification and gives back information about 
 # ./character - Character Management
 
 * GET
- * ./character 
+ * ./character
+
+    Returns a list of characters with informations about that character.
+
  * ./character/current
+
+    Returns informations about the current character
+
  * ./character/create
+
+    Description of a formular to create a character
+
  * ./character/{id}
+
+    Returns information about a character with the specific primary id {id}
+
 * POST
  * ./character/create
- * ./character/current
+
+    Receives informations to create a character (structure is described in GET ./character/create).
+    Answers depends on success or failure of the character creation process.
+
+* PUT
+ * ./character/current/{id}
+
+    Sets the user's current character to this id.
+    Answer depends on success or failure of this action.
